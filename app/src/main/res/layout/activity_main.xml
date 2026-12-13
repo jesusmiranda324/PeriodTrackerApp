@@ -8,6 +8,7 @@
     android:background="#121020"
     android:padding="24dp">
 
+    <!-- Period Tracker For Bubs-->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -17,6 +18,7 @@
         android:textColor="#D6B4FF"
         android:layout_marginTop="40dp" />
 
+    <!-- Your Cycle Made Easier-->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -25,6 +27,7 @@
         android:textColor="#FFFFFF"
         android:layout_marginTop="12dp" />
 
+    <!-- Welcome! Use the Calendar to Start Your Tracking Journey-->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -33,6 +36,7 @@
         android:textColor="#FFD700"
         android:layout_marginTop="24dp"
         />
+    <!-- Calendar Card(Top level)-->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -42,6 +46,7 @@
         android:padding="16dp"
         >
 
+        <!-- Calendar-->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
