@@ -47,7 +47,7 @@
 
         <!-- Calendar Heading -->
         <TextView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Calendar"
             android:textSize="18sp"
@@ -57,7 +57,7 @@
         <!-- Calendar Month and Year -->
         <TextView
             android:text="December 2026"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="20sp"
             android:textColor="@color/white"
@@ -66,14 +66,14 @@
         <!-- Calendar Weekday Names -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="36dp"
             android:orientation="horizontal">
 
             <TextView
                 android:text="Sun"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="12sp"
                 android:textColor="@color/white" />
@@ -82,7 +82,7 @@
                 android:text="Mon"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="12sp"
                 android:textColor="@color/white" />
@@ -91,7 +91,7 @@
                 android:text="Tue"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="12sp"
                 android:textColor="@color/white" />
@@ -100,7 +100,7 @@
                 android:text="Wed"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="12sp"
                 android:textColor="@color/white" />
@@ -109,7 +109,7 @@
                 android:text="Thu"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="12sp"
                 android:textColor="@color/white" />
@@ -118,7 +118,7 @@
                 android:text="Fri"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="12sp"
                 android:textColor="@color/white" />
@@ -127,7 +127,7 @@
                 android:text="Sat"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="12sp"
                 android:textColor="@color/white" />
@@ -137,14 +137,14 @@
         <!-- Calendar Dates: Week 1 -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="36dp"
             android:orientation="horizontal">
 
             <TextView
                 android:text="-"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -153,7 +153,7 @@
                 android:text="-"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -162,7 +162,7 @@
                 android:text="1"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -171,7 +171,7 @@
                 android:text="2"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -180,7 +180,7 @@
                 android:text="3"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -189,7 +189,7 @@
                 android:text="4"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -198,7 +198,7 @@
                 android:text="5"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -208,7 +208,7 @@
         <!-- Calendar Dates: Week 2 -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="36dp"
             android:orientation="horizontal"
             android:layout_marginTop="8dp">
 
@@ -216,7 +216,7 @@
                 android:text="6"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -225,7 +225,7 @@
                 android:text="7"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -234,7 +234,7 @@
                 android:text="8"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -243,7 +243,7 @@
                 android:text="9"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -252,7 +252,7 @@
                 android:text="10"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -261,7 +261,7 @@
                 android:text="11"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -270,7 +270,7 @@
                 android:text="12"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -278,24 +278,32 @@
         <!-- Calendar Dates: Week 3 -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="36dp"
             android:orientation="horizontal"
             android:layout_marginTop="8dp">
 
-            <TextView
-                android:text="13"
+            <LinearLayout
+                android:orientation="vertical"
+                android:gravity="center"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp">
+                <TextView
+                android:text="13"
+                android:layout_height="36dp"
+                android:layout_width="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
-                android:textColor="@color/white" />
+                android:textColor="@color/white"
+                android:layout_gravity="center"
+                android:background="@drawable/todays_date"/>
+            </LinearLayout>
 
             <TextView
                 android:text="14"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -304,7 +312,7 @@
                 android:text="15"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -313,7 +321,7 @@
                 android:text="16"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -322,7 +330,7 @@
                 android:text="17"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -331,7 +339,7 @@
                 android:text="18"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -340,7 +348,7 @@
                 android:text="19"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -348,7 +356,7 @@
         <!-- Calendar Dates: Week 4 -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="36dp"
             android:orientation="horizontal"
             android:layout_marginTop="8dp">
 
@@ -356,7 +364,7 @@
                 android:text="20"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -365,7 +373,7 @@
                 android:text="21"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -374,7 +382,7 @@
                 android:text="22"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -383,7 +391,7 @@
                 android:text="23"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -392,7 +400,7 @@
                 android:text="24"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -401,7 +409,7 @@
                 android:text="25"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -410,7 +418,7 @@
                 android:text="26"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -418,7 +426,7 @@
         <!-- Calendar Dates: Week 5 -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="36dp"
             android:orientation="horizontal"
             android:layout_marginTop="8dp">
 
@@ -426,7 +434,7 @@
                 android:text="27"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -435,7 +443,7 @@
                 android:text="28"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -444,7 +452,7 @@
                 android:text="29"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -453,7 +461,7 @@
                 android:text="30"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -462,7 +470,7 @@
                 android:text="31"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -471,7 +479,7 @@
                 android:text="-"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
@@ -480,7 +488,7 @@
                 android:text="-"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:gravity="center"
                 android:textSize="14sp"
                 android:textColor="@color/white" />
