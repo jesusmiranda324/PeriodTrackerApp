@@ -9,11 +9,59 @@ import android.widget.LinearLayout.LayoutParams;
 import android.graphics.Color;
 import android.view.Gravity;
 import android.util.TypedValue;
+import java.time.YearMonth;
 
 public class MainActivity extends Activity {
     LinearLayout calendarDates;
-    LinearLayout firstWeek;
     LinearLayout.LayoutParams params;
+    //methods//
+    //method to add dates to week
+    public void addDatesToWeek(int startDate,int endDate, LinearLayout someWeek){
+        //Set Parameters//
+        float height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+                36, getResources().getDisplayMetrics());
+        int intHeight = (int) height;
+        for (int i = startDate; i <= endDate; i++) {
+            TextView calendarDateTextView = new TextView(this);
+            calendarDateTextView.setText(String.valueOf(i));
+            params = new LayoutParams(0, intHeight, 1f);
+            calendarDateTextView.setLayoutParams(params);
+            calendarDateTextView.setTextColor(Color.WHITE);
+            calendarDateTextView.setGravity(Gravity.CENTER);
+            someWeek.addView(calendarDateTextView);
+        }
+    }
+    public int getDaysInTheMonth(int year, int month){
+        YearMonth monthRequested = YearMonth.of(year, month);
+        int daysInMonth = monthRequested.lengthOfMonth();
+        return daysInMonth;
+    }
+
+    public int getNumberOfWeeks(int daysInTheMonth){
+        if(daysInTheMonth % 7 == 0){
+            return daysInTheMonth / 7;
+        }else{
+            return (daysInTheMonth / 7) +1;
+        }
+    }
+
+    public void initializeNewWeek(LinearLayout newWeek){
+        newWeek.setOrientation(LinearLayout.HORIZONTAL);
+        params = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        newWeek.setLayoutParams(params);
+    }
+
+    public void createWeeks(int numberOfWeeks, int year, int month){
+        calendarDates.removeAllViews();
+        for(int i = 0; i < numberOfWeeks; i++){
+            LinearLayout newWeek = new LinearLayout(this);
+            initializeNewWeek(newWeek);
+            int startDate = i * 7 + 1;
+            int endDate = startDate +6;
+            addDatesToWeek(startDate, Math.min(getDaysInTheMonth(year,month), endDate ), newWeek);
+            calendarDates.addView(newWeek);
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,25 +69,6 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         //Creates calendarDates which is a Linear Layout
         calendarDates = findViewById(R.id.calendarDates);
-        //firstWeek Layout
-        firstWeek = new LinearLayout(this);
-        firstWeek.setOrientation(LinearLayout.HORIZONTAL);
-        params = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        firstWeek.setLayoutParams(params);
-        //Creates calendarDateTextView which is a TextView
-        for (int i = 1; i <= 7; i++) {
-            TextView calendarDateTextView = new TextView(this);
-            calendarDateTextView.setText(String.valueOf(i));
-            //Set Parameters//
-            float height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
-                    36, getResources().getDisplayMetrics());
-            int intHeight = (int) height;
-            params = new LayoutParams(0, intHeight, 1f);
-            calendarDateTextView.setLayoutParams(params);
-            calendarDateTextView.setTextColor(Color.WHITE);
-            calendarDateTextView.setGravity(Gravity.CENTER);
-            firstWeek.addView(calendarDateTextView);
-        }
-        calendarDates.addView(firstWeek);
+        createWeeks(getNumberOfWeeks(getDaysInTheMonth(2026, 12)), 2026, 12);
     }
 }
