@@ -21,24 +21,25 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         //Creates calendarDates which is a Linear Layout
         calendarDates = findViewById(R.id.calendarDates);
-        //Creates calendarDateTextView which is a TextView
-        TextView calendarDateTextView = new TextView(this);
-        calendarDateTextView.setText("1");
-        //Set Parameters//
-        float height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
-                36,getResources().getDisplayMetrics());
-        int intHeight = (int) height;
-        params = new LayoutParams(0,intHeight,1f);
-        calendarDateTextView.setLayoutParams(params);
-        calendarDateTextView.setTextColor(Color.WHITE);
-        calendarDateTextView.setGravity(Gravity.CENTER);
-
         //firstWeek Layout
         firstWeek = new LinearLayout(this);
         firstWeek.setOrientation(LinearLayout.HORIZONTAL);
         params = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         firstWeek.setLayoutParams(params);
-        firstWeek.addView(calendarDateTextView);
+        //Creates calendarDateTextView which is a TextView
+        for (int i = 1; i <= 7; i++) {
+            TextView calendarDateTextView = new TextView(this);
+            calendarDateTextView.setText(String.valueOf(i));
+            //Set Parameters//
+            float height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+                    36, getResources().getDisplayMetrics());
+            int intHeight = (int) height;
+            params = new LayoutParams(0, intHeight, 1f);
+            calendarDateTextView.setLayoutParams(params);
+            calendarDateTextView.setTextColor(Color.WHITE);
+            calendarDateTextView.setGravity(Gravity.CENTER);
+            firstWeek.addView(calendarDateTextView);
+        }
         calendarDates.addView(firstWeek);
     }
 }
