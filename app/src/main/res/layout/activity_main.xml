@@ -8,7 +8,7 @@
     android:background="#121020"
     android:padding="24dp">
 
-    <!-- Period Tracker For Bubs-->
+    <!-- Period Tracker For Bubs -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -18,7 +18,7 @@
         android:textColor="#D6B4FF"
         android:layout_marginTop="40dp" />
 
-    <!-- Your Cycle Made Easier-->
+    <!-- Your Cycle Made Easier -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -27,48 +27,48 @@
         android:textColor="#FFFFFF"
         android:layout_marginTop="12dp" />
 
-    <!-- Welcome! Use the Calendar to Start Your Tracking Journey-->
+    <!-- Welcome Message -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Welcome! Use the Calendar to Start Your Tracking Journey."
         android:textSize="12sp"
         android:textColor="#FFD700"
-        android:layout_marginTop="24dp"
-        />
-    <!-- Calendar Card(Top level)-->
+        android:layout_marginTop="24dp" />
+
+    <!-- Calendar Card (Top Level) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:layout_marginTop="36dp"
         android:background="@drawable/calendar_card"
-        android:padding="16dp"
-        >
+        android:padding="16dp">
 
-        <!-- Calendar-->
+        <!-- Calendar Heading -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Calendar"
             android:textSize="18sp"
             android:textColor="#D6B4FF"
-            android:textStyle="bold"
-            />
-        <!-- Calendar Month and Year-->
+            android:textStyle="bold" />
+
+        <!-- Calendar Month and Year -->
         <TextView
             android:text="December 2026"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="20sp"
             android:textColor="@color/white"
-            android:layout_marginTop="16dp"
-            />
-        <!-- Calendar Days-->
+            android:layout_marginTop="16dp" />
+
+        <!-- Calendar Weekday Names -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+
             <TextView
                 android:text="Sun"
                 android:layout_width="0dp"
@@ -76,7 +76,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="12sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="Mon"
                 android:layout_width="0dp"
@@ -84,7 +85,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="12sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="Tue"
                 android:layout_width="0dp"
@@ -92,7 +94,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="12sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="Wed"
                 android:layout_width="0dp"
@@ -100,7 +103,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="12sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="Thu"
                 android:layout_width="0dp"
@@ -108,7 +112,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="12sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="Fri"
                 android:layout_width="0dp"
@@ -116,7 +121,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="12sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="Sat"
                 android:layout_width="0dp"
@@ -124,15 +130,16 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="12sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
         </LinearLayout>
-        <!-- Calendar Dates-->
-        <!-- Calendar Dates: Week 1-->
+
+        <!-- Calendar Dates: Week 1 -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            >
+            android:orientation="horizontal">
+
             <TextView
                 android:text="-"
                 android:layout_width="0dp"
@@ -140,7 +147,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="14sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="-"
                 android:layout_width="0dp"
@@ -148,7 +156,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="14sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="1"
                 android:layout_width="0dp"
@@ -156,7 +165,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="14sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="2"
                 android:layout_width="0dp"
@@ -164,7 +174,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="14sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="3"
                 android:layout_width="0dp"
@@ -172,7 +183,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="14sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="4"
                 android:layout_width="0dp"
@@ -180,7 +192,8 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="14sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
             <TextView
                 android:text="5"
                 android:layout_width="0dp"
@@ -188,72 +201,82 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:textSize="14sp"
-                android:textColor="@color/white"/>
+                android:textColor="@color/white" />
+
         </LinearLayout>
-            <!-- Calendar Dates: Week 2-->
+
+        <!-- Calendar Dates: Week 2 -->
         <LinearLayout
-                android:layout_width="match_parent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:text="6"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-            android:layout_marginTop="8dp"
-                >
+                android:gravity="center"
+                android:textSize="14sp"
+                android:textColor="@color/white" />
+
             <TextView
-                    android:text="6"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textSize="14sp"
-                    android:textColor="@color/white"/>
+                android:text="7"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="14sp"
+                android:textColor="@color/white" />
+
             <TextView
-                    android:text="7"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textSize="14sp"
-                    android:textColor="@color/white"/>
+                android:text="8"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="14sp"
+                android:textColor="@color/white" />
+
             <TextView
-                    android:text="8"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textSize="14sp"
-                    android:textColor="@color/white"/>
+                android:text="9"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="14sp"
+                android:textColor="@color/white" />
+
             <TextView
-                    android:text="9"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textSize="14sp"
-                    android:textColor="@color/white"/>
+                android:text="10"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="14sp"
+                android:textColor="@color/white" />
+
             <TextView
-                    android:text="10"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textSize="14sp"
-                    android:textColor="@color/white"/>
+                android:text="11"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="14sp"
+                android:textColor="@color/white" />
+
             <TextView
-                    android:text="11"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textSize="14sp"
-                    android:textColor="@color/white"/>
-            <TextView
-                    android:text="12"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:textSize="14sp"
-                    android:textColor="@color/white"/>
+                android:text="12"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="14sp"
+                android:textColor="@color/white" />
+
         </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>
