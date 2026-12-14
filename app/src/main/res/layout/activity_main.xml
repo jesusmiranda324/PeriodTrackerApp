@@ -55,6 +55,15 @@
             android:textColor="#D6B4FF"
             android:textStyle="bold"
             />
+        <!-- Calendar Month and Year-->
+        <TextView
+            android:text="December 2026"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="20sp"
+            android:textColor="@color/white"
+            android:layout_marginTop="16dp"
+            />
     </LinearLayout>
 
 </LinearLayout>
