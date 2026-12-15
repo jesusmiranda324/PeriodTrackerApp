@@ -20,14 +20,19 @@ public class MainActivity extends Activity {
     LinearLayout.LayoutParams params;
     //methods//
     //method to add dates to week
-    public void addDatesToWeek(int startDate,int endDate, LinearLayout someWeek){
+    public void addDatesToWeek(int year, int month, int startDate,int endDate, LinearLayout someWeek){
+        LocalDate todaysDate = LocalDate.now();
         //Set Parameters//
         float height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
                 36, getResources().getDisplayMetrics());
         int intHeight = (int) height;
         for (int i = startDate; i <= endDate; i++) {
+            LocalDate checkDate = LocalDate.of(year, month, i);
             TextView calendarDateTextView = new TextView(this);
             calendarDateTextView.setText(String.valueOf(i));
+            if(todaysDate.equals(checkDate)){
+                calendarDateTextView.setBackgroundResource(R.drawable.todays_date);
+            }
             params = new LayoutParams(0, intHeight, 1f);
             calendarDateTextView.setLayoutParams(params);
             calendarDateTextView.setTextColor(Color.WHITE);
@@ -86,9 +91,9 @@ public class MainActivity extends Activity {
             if(i == 0){
                 addEmptySpacesToWeek(getNumberOfEmptySpaces(year, month),newWeek);
                 endDate = startDate +6 - getNumberOfEmptySpaces(year, month);
-                addDatesToWeek(startDate, Math.min(getDaysInTheMonth(year,month), endDate ), newWeek);
+                addDatesToWeek(year, month, startDate, Math.min(getDaysInTheMonth(year,month), endDate ), newWeek);
             }else {
-                addDatesToWeek(startDate - getNumberOfEmptySpaces(year, month), Math.min(getDaysInTheMonth(year, month), endDate - getNumberOfEmptySpaces(year, month)), newWeek);
+                addDatesToWeek(year, month, startDate - getNumberOfEmptySpaces(year, month), Math.min(getDaysInTheMonth(year, month), endDate - getNumberOfEmptySpaces(year, month)), newWeek);
             }
             if(i == numberOfWeeks - 1 ){
                if(newWeek.getChildCount() % 7 != 0){
