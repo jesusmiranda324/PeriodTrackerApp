@@ -17,6 +17,9 @@ public class MainActivity extends Activity {
         calendarDates = findViewById(R.id.calendarDates);
         int year = 2026;
         int month = 12;
-        calendarViewBuilder.createWeeks(calendarCalculator.getNumberOfWeeks(calendarCalculator.getDaysInTheMonth(year, month), calendarCalculator.getNumberOfEmptySpaces(year,month)), year,month, calendarDates);
+        calendarViewBuilder.createWeeks(calendarCalculator.getNumberOfWeeks(
+                calendarCalculator.getDaysInTheMonth(year, month),
+                calendarCalculator.getNumberOfEmptySpaces(year,month)),
+                year,month, calendarDates);
     }
 }

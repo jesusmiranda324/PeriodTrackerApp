@@ -53,15 +53,42 @@
             android:textSize="18sp"
             android:textColor="#D6B4FF"
             android:textStyle="bold" />
+        <!-- Top Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+        <!-- Button Heading -->
+        <Button
+            android:text="&#8249;"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/previousMonth"
+            android:background="#211B35"
+            android:gravity="center"
+            <!-- Add Gold Color -->
+            />
 
         <!-- Calendar Month and Year -->
         <TextView
-            android:text="December 2026"
-            android:layout_width="match_parent"
+            android:id="@+id/monthTitle"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
             android:layout_height="wrap_content"
             android:textSize="20sp"
             android:textColor="@color/white"
-            android:layout_marginTop="16dp" />
+             />
+        <Button
+            android:text="&#8250;"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/nextMonth"
+            android:background="#211B35"
+            android:gravity="center"
+
+                />
+            </LinearLayout>
 
         <!-- Calendar Weekday Names -->
         <LinearLayout
