@@ -87,11 +87,14 @@ public class MainActivity extends Activity {
                 addEmptySpacesToWeek(getNumberOfEmptySpaces(year, month),newWeek);
                 endDate = startDate +6 - getNumberOfEmptySpaces(year, month);
                 addDatesToWeek(startDate, Math.min(getDaysInTheMonth(year,month), endDate ), newWeek);
-                calendarDates.addView(newWeek);
             }else {
                 addDatesToWeek(startDate - getNumberOfEmptySpaces(year, month), Math.min(getDaysInTheMonth(year, month), endDate - getNumberOfEmptySpaces(year, month)), newWeek);
-                calendarDates.addView(newWeek);
             }
+            if(i == numberOfWeeks - 1 ){
+               if(newWeek.getChildCount() % 7 != 0){
+                   addEmptySpacesToWeek(7- newWeek.getChildCount(), newWeek);
+               }
+            }calendarDates.addView(newWeek);
         }
     }
 
