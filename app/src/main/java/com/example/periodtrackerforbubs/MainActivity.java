@@ -9,7 +9,11 @@ import android.widget.LinearLayout.LayoutParams;
 import android.graphics.Color;
 import android.view.Gravity;
 import android.util.TypedValue;
+
+import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.time.YearMonth;
+import java.time.LocalTime;
 
 public class MainActivity extends Activity {
     LinearLayout calendarDates;
@@ -31,17 +35,38 @@ public class MainActivity extends Activity {
             someWeek.addView(calendarDateTextView);
         }
     }
+    public void addEmptySpacesToWeek(int numberOfEmptySpaces, LinearLayout someWeek) {
+        //Set Parameters//
+        float height = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP,
+        36, getResources().getDisplayMetrics());
+        int intHeight = (int) height;
+        for(int i = 0;  i < numberOfEmptySpaces; i++){
+            TextView calendarDateTextView = new TextView(this);
+            calendarDateTextView.setText(" ");
+            params = new LayoutParams(0, intHeight, 1f);
+            calendarDateTextView.setLayoutParams(params);
+            calendarDateTextView.setTextColor(Color.WHITE);
+            calendarDateTextView.setGravity(Gravity.CENTER);
+            someWeek.addView(calendarDateTextView);
+        }
+    }
+
     public int getDaysInTheMonth(int year, int month){
         YearMonth monthRequested = YearMonth.of(year, month);
         int daysInMonth = monthRequested.lengthOfMonth();
-        return daysInMonth;
+        return daysInMonth ;
+    }
+    public int getNumberOfEmptySpaces(int year, int month){
+        DayOfWeek today= LocalDate.of(year,month, 1).getDayOfWeek();
+        return today.getValue() % 7 ;
     }
 
-    public int getNumberOfWeeks(int daysInTheMonth){
-        if(daysInTheMonth % 7 == 0){
-            return daysInTheMonth / 7;
+    public int getNumberOfWeeks(int daysInTheMonth, int nubmerOfEmptySpaces){
+        int acutalDaysInTheMonth = daysInTheMonth + nubmerOfEmptySpaces;
+        if(acutalDaysInTheMonth % 7 == 0){
+            return acutalDaysInTheMonth / 7;
         }else{
-            return (daysInTheMonth / 7) +1;
+            return (acutalDaysInTheMonth / 7) +1;
         }
     }
 
@@ -58,8 +83,15 @@ public class MainActivity extends Activity {
             initializeNewWeek(newWeek);
             int startDate = i * 7 + 1;
             int endDate = startDate +6;
-            addDatesToWeek(startDate, Math.min(getDaysInTheMonth(year,month), endDate ), newWeek);
-            calendarDates.addView(newWeek);
+            if(i == 0){
+                addEmptySpacesToWeek(getNumberOfEmptySpaces(year, month),newWeek);
+                endDate = startDate +6 - getNumberOfEmptySpaces(year, month);
+                addDatesToWeek(startDate, Math.min(getDaysInTheMonth(year,month), endDate ), newWeek);
+                calendarDates.addView(newWeek);
+            }else {
+                addDatesToWeek(startDate - getNumberOfEmptySpaces(year, month), Math.min(getDaysInTheMonth(year, month), endDate - getNumberOfEmptySpaces(year, month)), newWeek);
+                calendarDates.addView(newWeek);
+            }
         }
     }
 
@@ -69,6 +101,8 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         //Creates calendarDates which is a Linear Layout
         calendarDates = findViewById(R.id.calendarDates);
-        createWeeks(getNumberOfWeeks(getDaysInTheMonth(2026, 12)), 2026, 12);
+        int year = 2026;
+        int month = 12;
+        createWeeks(getNumberOfWeeks(getDaysInTheMonth(year, month), getNumberOfEmptySpaces(year,month)), year,month);
     }
 }
