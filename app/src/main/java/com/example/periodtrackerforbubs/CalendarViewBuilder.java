@@ -18,6 +18,16 @@ public class CalendarViewBuilder {
         this.context = context;
     }
 
+
+    private ClickedDate clickedDate;
+    public void setClickedDate(ClickedDate clickedDate){
+        this.clickedDate =  clickedDate;
+    };
+    public interface ClickedDate{
+        void onDateClicked(LocalDate localDate);
+
+    }
+
     public void addDatesToWeek(int year, int month, int startDate,int endDate, LinearLayout someWeek){
         LocalDate todaysDate = LocalDate.now();
         //Set Parameters//
@@ -27,6 +37,11 @@ public class CalendarViewBuilder {
         for (int i = startDate; i <= endDate; i++) {
             LocalDate checkDate = LocalDate.of(year, month, i);
             TextView calendarDateTextView = new TextView(context);
+            calendarDateTextView.setOnClickListener(v ->{
+                if(clickedDate != null){
+                clickedDate.onDateClicked(checkDate);
+                }
+            });
             calendarDateTextView.setText(String.valueOf(i));
             if(todaysDate.equals(checkDate)){
                 calendarDateTextView.setBackgroundResource(R.drawable.todays_date);

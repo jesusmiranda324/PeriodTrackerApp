@@ -9,18 +9,26 @@ import android.widget.TextView;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class MainActivity extends Activity {
+public class MainActivity extends Activity implements CalendarViewBuilder.ClickedDate   {
 
     LocalDate currentDate;
     LinearLayout calendarDates;
     Button previousMonth;
     Button nextMonth;
+    TextView selectedDateText;
 
+    @Override
+   public void onDateClicked(LocalDate localDate){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy");
+        String selectedDate = localDate.format(formatter);
+        selectedDateText.setText(selectedDate);
+    }
     public void updateCalendar(){
         int year = currentDate.getYear();
         int month = currentDate.getMonthValue();
         //creats Calendar Componets(e.g. days and weeks)
         CalendarViewBuilder calendarViewBuilder = new CalendarViewBuilder(this);
+        calendarViewBuilder.setClickedDate(this::onDateClicked);
         CalendarCalculator calendarCalculator = new CalendarCalculator();
         //Creates calendarDates which is a Linear Layout
         calendarViewBuilder.createWeeks(calendarCalculator.getNumberOfWeeks(
@@ -40,7 +48,8 @@ public class MainActivity extends Activity {
         //comes with Android
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        //initializes current date
+        //initializes current date/selected Date Text
+        selectedDateText = findViewById(R.id.selectedDateText);
         currentDate = LocalDate.now();
         //Sets format for the title card
         updateMonthTitle();
@@ -60,5 +69,6 @@ public class MainActivity extends Activity {
             updateMonthTitle();
         });
         updateCalendar();
+
     }
 }
