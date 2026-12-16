@@ -2,6 +2,7 @@ package com.example.periodtrackerforbubs;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
@@ -12,6 +13,8 @@ import java.time.LocalDate;
 
 public class CalendarViewBuilder {
     private Context context;
+    private Drawable clickedDateOriginalBackground;
+    private TextView clickedDateTextView;
     private CalendarCalculator calendarCalculator = new CalendarCalculator();
 
     public CalendarViewBuilder(Context context){
@@ -39,7 +42,13 @@ public class CalendarViewBuilder {
             TextView calendarDateTextView = new TextView(context);
             calendarDateTextView.setOnClickListener(v ->{
                 if(clickedDate != null){
-                clickedDate.onDateClicked(checkDate);
+                    if(clickedDateTextView != null){
+                    clickedDateTextView.setBackground(clickedDateOriginalBackground);
+                    }
+                    clickedDateOriginalBackground = calendarDateTextView.getBackground();
+                    clickedDateTextView = calendarDateTextView;
+                    calendarDateTextView.setBackgroundResource(R.drawable.selected_date);
+                    clickedDate.onDateClicked(checkDate);
                 }
             });
             calendarDateTextView.setText(String.valueOf(i));
