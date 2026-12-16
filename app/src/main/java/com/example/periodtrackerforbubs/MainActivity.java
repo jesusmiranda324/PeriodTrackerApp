@@ -2,6 +2,7 @@ package com.example.periodtrackerforbubs;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -10,26 +11,54 @@ import java.time.format.DateTimeFormatter;
 
 public class MainActivity extends Activity {
 
+    LocalDate currentDate;
     LinearLayout calendarDates;
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+    Button previousMonth;
+    Button nextMonth;
 
-        TextView monthTitle = findViewById(R.id.monthTitle);
-        LocalDate currentDate = LocalDate.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM yyyy");
-        monthTitle.setText(currentDate.format(formatter));
-
+    public void updateCalendar(){
+        int year = currentDate.getYear();
+        int month = currentDate.getMonthValue();
+        //creats Calendar Componets(e.g. days and weeks)
         CalendarViewBuilder calendarViewBuilder = new CalendarViewBuilder(this);
         CalendarCalculator calendarCalculator = new CalendarCalculator();
         //Creates calendarDates which is a Linear Layout
-        calendarDates = findViewById(R.id.calendarDates);
-        int year = 2026;
-        int month = 12;
         calendarViewBuilder.createWeeks(calendarCalculator.getNumberOfWeeks(
-                calendarCalculator.getDaysInTheMonth(year, month),
-                calendarCalculator.getNumberOfEmptySpaces(year,month)),
+                        calendarCalculator.getDaysInTheMonth(year, month),
+                        calendarCalculator.getNumberOfEmptySpaces(year,month)),
                 year,month, calendarDates);
+
+    }
+    //creates month year title card
+    public void updateMonthTitle(){
+        TextView monthTitle = findViewById(R.id.monthTitle);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM yyyy");
+        monthTitle.setText(currentDate.format(formatter));
+    }
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        //comes with Android
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        //initializes current date
+        currentDate = LocalDate.now();
+        //Sets format for the title card
+        updateMonthTitle();
+        //Creates calendarDates which is a Linear Layout
+        calendarDates = findViewById(R.id.calendarDates);
+        //Creates buttons
+        previousMonth = findViewById(R.id.previousMonth);
+        previousMonth.setOnClickListener(v ->{
+            currentDate = currentDate.minusMonths(1);
+            updateCalendar();
+            updateMonthTitle();
+        });
+        nextMonth = findViewById(R.id.nextMonth);
+        nextMonth.setOnClickListener(v ->{
+            currentDate = currentDate.plusMonths(1);
+            updateCalendar();
+            updateMonthTitle();
+        });
+        updateCalendar();
     }
 }
