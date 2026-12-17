@@ -4,6 +4,7 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.content.ContentValues;
+import android.database.Cursor;
 
 import java.time.LocalDate;
 
@@ -34,6 +35,17 @@ public class PeriodDatabaseHelper extends SQLiteOpenHelper {
         String dateStringFormat = date.toString();
         SQLiteDatabase db = getWritableDatabase();
         db.delete("period_days", "date = ?", new String[]{dateStringFormat});
+    }
+    public boolean isPeriodDay(LocalDate date){
+        SQLiteDatabase db = getReadableDatabase();
+        String dateStringFormat = date.toString();
+        Cursor cursor = db.query("period_days",new String[]{"date"}, "date = ?",
+                new String[]{dateStringFormat},null,null,null);
+        try{
+            return cursor.moveToFirst();
+        }finally {
+            cursor.close();
+        }
     }
 
 }

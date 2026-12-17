@@ -15,10 +15,12 @@ public class CalendarViewBuilder {
     private Context context;
     private Drawable clickedDateOriginalBackground;
     private TextView clickedDateTextView;
+    private PeriodDatabaseHelper periodDatabaseHelper;
     private CalendarCalculator calendarCalculator = new CalendarCalculator();
 
     public CalendarViewBuilder(Context context){
         this.context = context;
+        this.periodDatabaseHelper = new PeriodDatabaseHelper(context);
     }
 
 
@@ -39,6 +41,9 @@ public class CalendarViewBuilder {
         int intHeight = (int) height;
         for (int i = startDate; i <= endDate; i++) {
             LocalDate checkDate = LocalDate.of(year, month, i);
+            if(periodDatabaseHelper.isPeriodDay(checkDate)){
+
+            }
             TextView calendarDateTextView = new TextView(context);
             calendarDateTextView.setOnClickListener(v ->{
                 if(clickedDate != null){
