@@ -26,12 +26,26 @@ public class MainActivity extends Activity implements CalendarViewBuilder.Clicke
         selectedDateText.setText(selectedDateString);
         selectedDate = localDate;
     }
+    @Override
+    public void onPeriodDayChanged(){
+        updateCalendar();
+    }
     public void updateCalendar(){
         int year = currentDate.getYear();
         int month = currentDate.getMonthValue();
         //creats Calendar Componets(e.g. days and weeks)
         CalendarViewBuilder calendarViewBuilder = new CalendarViewBuilder(this);
-        calendarViewBuilder.setClickedDate(this::onDateClicked);
+        calendarViewBuilder.setClickedDate(new CalendarViewBuilder.ClickedDate() {
+            @Override
+            public void onDateClicked(LocalDate localDate) {
+                MainActivity.this.onDateClicked(localDate);
+            }
+
+            @Override
+            public void onPeriodDayChanged() {
+                MainActivity.this.onPeriodDayChanged();
+            }
+        });
         CalendarCalculator calendarCalculator = new CalendarCalculator();
         //Creates calendarDates which is a Linear Layout
         calendarViewBuilder.createWeeks(calendarCalculator.getNumberOfWeeks(
@@ -71,6 +85,7 @@ public class MainActivity extends Activity implements CalendarViewBuilder.Clicke
             updateCalendar();
             updateMonthTitle();
         });
+        //Sets up database
         PeriodDatabaseHelper periodDatabaseHelper  = new PeriodDatabaseHelper(this);
         markPeriodDay = findViewById(R.id.markPeriodDay);
         markPeriodDay.setOnClickListener(v ->{
@@ -83,6 +98,5 @@ public class MainActivity extends Activity implements CalendarViewBuilder.Clicke
             }
         });
         updateCalendar();
-
     }
 }

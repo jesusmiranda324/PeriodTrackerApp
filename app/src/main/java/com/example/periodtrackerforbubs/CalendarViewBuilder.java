@@ -8,6 +8,7 @@ import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.view.GestureDetector;
 
 import java.time.LocalDate;
 
@@ -30,6 +31,7 @@ public class CalendarViewBuilder {
     };
     public interface ClickedDate{
         void onDateClicked(LocalDate localDate);
+        void onPeriodDayChanged();
 
     }
 
@@ -42,20 +44,40 @@ public class CalendarViewBuilder {
         for (int i = startDate; i <= endDate; i++) {
             LocalDate checkDate = LocalDate.of(year, month, i);
             TextView calendarDateTextView = new TextView(context);
-            calendarDateTextView.setOnClickListener(v ->{
-                if(clickedDate != null){
-                    if(clickedDateTextView != null){
-                    clickedDateTextView.setBackground(clickedDateOriginalBackground);
+            GestureDetector gestureDetector = new GestureDetector(context, new GestureDetector.SimpleOnGestureListener() {
+                @Override
+                public boolean onSingleTapConfirmed(android.view.MotionEvent e ){
+                    if(clickedDate != null){
+                        if(clickedDateTextView != null){
+                            clickedDateTextView.setBackground(clickedDateOriginalBackground);
+                        }
+                        clickedDateOriginalBackground = calendarDateTextView.getBackground();
+                        clickedDateTextView = calendarDateTextView;
+                        calendarDateTextView.setBackgroundResource(R.drawable.selected_date);
+                        clickedDate.onDateClicked(checkDate);
                     }
-                    clickedDateOriginalBackground = calendarDateTextView.getBackground();
-                    clickedDateTextView = calendarDateTextView;
-                    calendarDateTextView.setBackgroundResource(R.drawable.selected_date);
-                    clickedDate.onDateClicked(checkDate);
+                    return true;
                 }
+
+                @Override
+                public boolean onDoubleTap(android.view.MotionEvent e) {
+                    if (periodDatabaseHelper.isPeriodDay(checkDate)) {
+                        periodDatabaseHelper.removePeriodDay(checkDate);
+                    } else {
+                        periodDatabaseHelper.addPeriodDay(checkDate);
+                    }
+                    if(clickedDate != null){
+                        clickedDate.onPeriodDayChanged();
+                    }
+                    return true;
+                }
+            });
+            calendarDateTextView.setOnTouchListener((v, event)-> {
+                gestureDetector.onTouchEvent(event);
+                return true;
             });
             calendarDateTextView.setText(String.valueOf(i));
             if(periodDatabaseHelper.isPeriodDay(checkDate)){
-                Drawable periodDrawable = context.getDrawable(R.drawable.period_day);
                 calendarDateTextView.setBackgroundResource(R.drawable.period_day);
             }
             if(todaysDate.equals(checkDate)){
