@@ -41,9 +41,6 @@ public class CalendarViewBuilder {
         int intHeight = (int) height;
         for (int i = startDate; i <= endDate; i++) {
             LocalDate checkDate = LocalDate.of(year, month, i);
-            if(periodDatabaseHelper.isPeriodDay(checkDate)){
-
-            }
             TextView calendarDateTextView = new TextView(context);
             calendarDateTextView.setOnClickListener(v ->{
                 if(clickedDate != null){
@@ -57,6 +54,10 @@ public class CalendarViewBuilder {
                 }
             });
             calendarDateTextView.setText(String.valueOf(i));
+            if(periodDatabaseHelper.isPeriodDay(checkDate)){
+                Drawable periodDrawable = context.getDrawable(R.drawable.period_day);
+                calendarDateTextView.setBackgroundResource(R.drawable.period_day);
+            }
             if(todaysDate.equals(checkDate)){
                 calendarDateTextView.setBackgroundResource(R.drawable.todays_date);
             }

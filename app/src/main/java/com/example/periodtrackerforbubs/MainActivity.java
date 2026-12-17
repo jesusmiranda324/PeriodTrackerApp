@@ -12,16 +12,19 @@ import java.time.format.DateTimeFormatter;
 public class MainActivity extends Activity implements CalendarViewBuilder.ClickedDate   {
 
     LocalDate currentDate;
+    LocalDate selectedDate;
     LinearLayout calendarDates;
     Button previousMonth;
     Button nextMonth;
+    Button markPeriodDay;
     TextView selectedDateText;
 
     @Override
    public void onDateClicked(LocalDate localDate){
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy");
-        String selectedDate = localDate.format(formatter);
-        selectedDateText.setText(selectedDate);
+        String selectedDateString = localDate.format(formatter);
+        selectedDateText.setText(selectedDateString);
+        selectedDate = localDate;
     }
     public void updateCalendar(){
         int year = currentDate.getYear();
@@ -67,6 +70,17 @@ public class MainActivity extends Activity implements CalendarViewBuilder.Clicke
             currentDate = currentDate.plusMonths(1);
             updateCalendar();
             updateMonthTitle();
+        });
+        PeriodDatabaseHelper periodDatabaseHelper  = new PeriodDatabaseHelper(this);
+        markPeriodDay = findViewById(R.id.markPeriodDay);
+        markPeriodDay.setOnClickListener(v ->{
+            if(selectedDate !=null){
+                if(periodDatabaseHelper.isPeriodDay(selectedDate)){
+                    periodDatabaseHelper.removePeriodDay(selectedDate);
+                }else{
+                    periodDatabaseHelper.addPeriodDay(selectedDate);
+                }updateCalendar();
+            }
         });
         updateCalendar();
 

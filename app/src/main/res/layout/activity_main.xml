@@ -177,6 +177,16 @@
             android:textSize="16sp"
             android:gravity="center"
             />
+        <!-- Button To Add PeriodDay -->
+        <Button
+            android:text="Mark Period Day"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/markPeriodDay"
+            android:background="#211B35"
+            android:gravity="center"
+            android:textColor="#FFE135"
+            />
 
     </LinearLayout>
 </LinearLayout>

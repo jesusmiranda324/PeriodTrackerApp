@@ -1,0 +1,7 @@
+Ideas for Period Tracker: 
+	- Heavy Flow/ Regular Flow
+	- Mood throughout the day(using emoji for quick imput)
+	- Cycle Tracker start/end date estimation
+	- Add notes per day(tap/ notepadEmoji)
+	- Enter Mood(with Notepad?)
+	- 
