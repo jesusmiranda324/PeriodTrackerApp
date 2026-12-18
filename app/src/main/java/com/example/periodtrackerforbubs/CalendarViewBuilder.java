@@ -66,9 +66,11 @@ public class CalendarViewBuilder {
                     } else {
                         periodDatabaseHelper.addPeriodDay(checkDate);
                     }
-                    if(clickedDate != null){
-                        clickedDate.onPeriodDayChanged();
-                    }
+                    calendarDateTextView.post(() ->{
+                        if(clickedDate !=null){
+                            clickedDate.onPeriodDayChanged();
+                        }
+                    });
                     return true;
                 }
             });
@@ -77,10 +79,12 @@ public class CalendarViewBuilder {
                 return true;
             });
             calendarDateTextView.setText(String.valueOf(i));
-            if(periodDatabaseHelper.isPeriodDay(checkDate)){
+            if(periodDatabaseHelper.isPeriodDay(checkDate) && todaysDate.equals(checkDate)) {
+                calendarDateTextView.setBackgroundResource(R.drawable.today_period_day);
+            }else if(periodDatabaseHelper.isPeriodDay(checkDate)){
                 calendarDateTextView.setBackgroundResource(R.drawable.period_day);
             }
-            if(todaysDate.equals(checkDate)){
+            else if(todaysDate.equals(checkDate)){
                 calendarDateTextView.setBackgroundResource(R.drawable.todays_date);
             }
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, intHeight, 1f);

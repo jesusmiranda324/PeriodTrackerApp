@@ -3,5 +3,5 @@
     android:shape="oval">
     <size android:height="36dp"
         android:width="36dp"/>
-    <solid android:color="@color/purple_200"/>
+    <solid android:color="#581C87 "/>
 </shape>
