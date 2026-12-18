@@ -89,14 +89,17 @@ public class MainActivity extends Activity implements CalendarViewBuilder.Clicke
         PeriodDatabaseHelper periodDatabaseHelper  = new PeriodDatabaseHelper(this);
         markPeriodDay = findViewById(R.id.markPeriodDay);
         markPeriodDay.setOnClickListener(v ->{
-            if(selectedDate !=null){
-                if(periodDatabaseHelper.isPeriodDay(selectedDate)){
+            if(selectedDate != null) {
+                int currentFlowLevel = periodDatabaseHelper.getFlowLevel(selectedDate);
+                if (currentFlowLevel == 3) {
                     periodDatabaseHelper.removePeriodDay(selectedDate);
-                }else{
-                    periodDatabaseHelper.addPeriodDay(selectedDate);
-                }updateCalendar();
+                } else {
+                    periodDatabaseHelper.addPeriodDay(selectedDate, currentFlowLevel + 1);
+                }
+                updateCalendar();
             }
-        });
+            });
+
         updateCalendar();
     }
 }

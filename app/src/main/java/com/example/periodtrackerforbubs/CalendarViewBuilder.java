@@ -61,10 +61,11 @@ public class CalendarViewBuilder {
 
                 @Override
                 public boolean onDoubleTap(android.view.MotionEvent e) {
-                    if (periodDatabaseHelper.isPeriodDay(checkDate)) {
+                    int currentFlowLevel = periodDatabaseHelper.getFlowLevel(checkDate);
+                    if (currentFlowLevel == 3) {
                         periodDatabaseHelper.removePeriodDay(checkDate);
                     } else {
-                        periodDatabaseHelper.addPeriodDay(checkDate);
+                        periodDatabaseHelper.addPeriodDay(checkDate, currentFlowLevel + 1);
                     }
                     calendarDateTextView.post(() ->{
                         if(clickedDate !=null){
@@ -79,9 +80,9 @@ public class CalendarViewBuilder {
                 return true;
             });
             calendarDateTextView.setText(String.valueOf(i));
-            if(periodDatabaseHelper.isPeriodDay(checkDate) && todaysDate.equals(checkDate)) {
+            if(periodDatabaseHelper.getFlowLevel(checkDate) > 0 && todaysDate.equals(checkDate)) {
                 calendarDateTextView.setBackgroundResource(R.drawable.today_period_day);
-            }else if(periodDatabaseHelper.isPeriodDay(checkDate)){
+            }else if(periodDatabaseHelper.getFlowLevel(checkDate) > 0){
                 calendarDateTextView.setBackgroundResource(R.drawable.period_day);
             }
             else if(todaysDate.equals(checkDate)){
