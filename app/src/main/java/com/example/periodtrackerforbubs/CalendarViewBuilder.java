@@ -80,10 +80,16 @@ public class CalendarViewBuilder {
                 return true;
             });
             calendarDateTextView.setText(String.valueOf(i));
-            if(periodDatabaseHelper.getFlowLevel(checkDate) > 0 && todaysDate.equals(checkDate)) {
-                calendarDateTextView.setBackgroundResource(R.drawable.today_period_day);
-            }else if(periodDatabaseHelper.getFlowLevel(checkDate) > 0){
-                calendarDateTextView.setBackgroundResource(R.drawable.period_day);
+            //Flow level behaviors
+            int flowlevel = periodDatabaseHelper.getFlowLevel(checkDate);
+            if(flowlevel == 1){
+                calendarDateTextView.setBackgroundResource(R.drawable.light_period_day);
+            }
+            else if(flowlevel == 2){
+                calendarDateTextView.setBackgroundResource(R.drawable.medium_period_day);
+            }
+            else if(flowlevel == 3){
+                calendarDateTextView.setBackgroundResource(R.drawable.heavy_period_day);
             }
             else if(todaysDate.equals(checkDate)){
                 calendarDateTextView.setBackgroundResource(R.drawable.todays_date);

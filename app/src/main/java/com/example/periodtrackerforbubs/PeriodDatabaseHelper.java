@@ -10,7 +10,7 @@ import java.time.LocalDate;
 
 public class PeriodDatabaseHelper extends SQLiteOpenHelper {
     public PeriodDatabaseHelper(Context context){
-        super(context, "period_tracker.db",null,2);
+        super(context, "period_tracker.db",null,3);
     }
 
     @Override
@@ -23,6 +23,7 @@ public class PeriodDatabaseHelper extends SQLiteOpenHelper {
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS period_days");
+        onCreate(db);
     }
 
     //Methods//
